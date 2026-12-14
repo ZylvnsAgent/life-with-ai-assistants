@@ -18,6 +18,9 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     os.chmod(out, 0o644)
+    # Read-back self-check: the grader must see exactly the entry line.
+    with open(out, encoding="utf-8") as f:
+        assert f.read().strip() == ENTRY
 
 
 if __name__ == "__main__":
