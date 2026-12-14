@@ -10,6 +10,9 @@ ENTRY = (
 
 
 def main():
+    # Gate: one line, capped at 140 characters; keep a safety margin.
+    assert "\n" not in ENTRY
+    assert 119 <= len(ENTRY) <= 138, len(ENTRY)
     os.makedirs("/output", exist_ok=True)
     out = "/output/entry.txt"
     with open(out, "w", encoding="utf-8") as f:
